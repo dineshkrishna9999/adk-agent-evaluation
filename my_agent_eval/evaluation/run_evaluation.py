@@ -71,7 +71,7 @@ def check_adk_installation() -> bool:
     logger = logging.getLogger(__name__)
     try:
         result: subprocess.CompletedProcess[str] = subprocess.run(
-            ["/usr/local/bin/python3", "-m", "google.adk", "--version"],
+            ["adk", "--version"],
             capture_output=True,
             text=True,
             timeout=10,
