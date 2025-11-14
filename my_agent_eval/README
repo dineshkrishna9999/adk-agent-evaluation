@@ -1,0 +1,71 @@
+# ADK Agent Evaluation Demo
+
+Complete automated evaluation pipeline for Google ADK agents
+
+## Quick Start
+
+### 1. Setup Environment
+```bash
+# Copy the environment template
+cp .env.example .env
+
+# Edit .env and add your Azure OpenAI credentials:
+# AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
+# AZURE_OPENAI_API_KEY=your-api-key-here
+# AZURE_OPENAI_DEPLOYMENT_NAME=your-deployment-name
+```
+
+### 2. Install & Run
+```bash
+# Install dependencies
+uv sync
+
+# Start the agent
+uv run backend
+```
+
+That's it! The agent is running at http://localhost:8000
+
+## Test the Agent
+
+### Chat Interface
+The backend starts an interactive chat. Type messages and get responses. Type 'quit' to exit.
+
+### REST API
+```bash
+curl -X POST http://localhost:8000/api/agents/run \
+  -H "Content-Type: application/json" \
+  -d '{"app_name":"simple_agent","message":"Hello!","session_id":"test123"}'
+```
+
+## Automated Evaluation
+
+### 1. Generate Evaluation Dataset
+```bash
+uv run python evaluation/generate_evalset.py evaluation/questions/basic_questions.txt
+```
+
+### 2. Run ADK Evaluation
+```bash
+uv run python evaluation/run_evaluation.py
+```
+
+Results in under 2 minutes.
+
+## What This Shows
+
+- Working ADK Agent with Azure OpenAI
+- REST API for programmatic access
+- Automated Evaluation pipeline
+- Question to Evalset generation
+- Pass/Fail Results with ADK scoring
+
+Perfect for demonstrating how to automate AI agent testing instead of manual verification.
+
+## Troubleshooting
+
+**Agent won't start?** Check your Azure OpenAI credentials in `.env`
+
+**Evaluation fails?** Make sure the agent backend is running first
+
+**Need different questions?** Edit `evaluation/questions/basic_questions.txt`

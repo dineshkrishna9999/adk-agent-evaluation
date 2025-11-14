@@ -1,0 +1,106 @@
+{
+  "eval_set_id": "basic_questions_2025-11-14_11-15-12",
+  "name": "Evaluation set from basic_questions.txt",
+  "description": "Generated from questions in evaluation/questions/basic_questions.txt",
+  "eval_cases": [
+    {
+      "eval_id": "question_1",
+      "conversation": [
+        {
+          "invocation_id": "7359fec6-9df2-4923-9bf7-6c4b97533dc4",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Hello"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Hello! How can I help you today?"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "simple_agent",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "question_2",
+      "conversation": [
+        {
+          "invocation_id": "24ac7687-3933-4885-865e-5518fa2aec34",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Hi there"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Hello! How can I help you today?"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "simple_agent",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "question_3",
+      "conversation": [
+        {
+          "invocation_id": "8c34717a-07d6-47e5-8a79-fde3c607a2c5",
+          "user_content": {
+            "parts": [
+              {
+                "text": "How are you?"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "I'm just a program, but I'm ready to help you! How can I assist you today?"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "simple_agent",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    }
+  ]
+}
