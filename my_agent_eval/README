@@ -1,71 +1,63 @@
-# ADK Agent Evaluation Demo
+# ADK Agent Evaluation - Super Simple Guide
 
-Complete automated evaluation pipeline for Google ADK agents
+## 🚀 Quick Start (3 Steps)
 
-## Quick Start
-
-### 1. Setup Environment
+### 1️⃣ Setup (One Time)
 ```bash
-# Copy the environment template
+# Copy and edit your Azure OpenAI credentials
 cp .env.example .env
+# Edit .env with your Azure OpenAI details
 
-# Edit .env and add your Azure OpenAI credentials:
-# AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com
-# AZURE_OPENAI_API_KEY=your-api-key-here
-# AZURE_OPENAI_DEPLOYMENT_NAME=your-deployment-name
+# Install dependencies  
+uv sync
 ```
 
-### 2. Install & Run
+### 2️⃣ Start Backend (Keep Running)
 ```bash
-# Install dependencies
-uv sync
-
-# Start the agent
 uv run backend
 ```
+✅ Server running at http://localhost:8000
 
-That's it! The agent is running at http://localhost:8000
+### 3️⃣ Run Complete Evaluation
+```bash
+# FIRST: Edit your questions (if needed)
+nano evaluation/questions/basic_questions.txt
+# Add your own questions, one per line
 
-## Test the Agent
+# Generate evalset (Terminal 2)
+cd evaluation
+python3 generate_evalset.py questions/basic_questions.txt
 
-### Chat Interface
-The backend starts an interactive chat. Type messages and get responses. Type 'quit' to exit.
+# Run evaluation 
+cd ..
+source .venv/bin/activate
+python3 evaluation/run_evaluation.py
 
-### REST API
+# Result: ✅ Tests passed: 1 ✅ Tests failed: 0
+```
+
+## 📁 Key Files
+
+- **`.env`** → Your Azure OpenAI credentials
+- **`evaluation/questions/basic_questions.txt`** → Edit your test questions here
+- **Backend** → `uv run backend` (keep running)
+- **Generate** → `python3 generate_evalset.py questions/basic_questions.txt`
+- **Evaluate** → `python3 evaluation/run_evaluation.py`
+
+## 🔧 Test API
 ```bash
 curl -X POST http://localhost:8000/api/agents/run \
   -H "Content-Type: application/json" \
   -d '{"app_name":"simple_agent","message":"Hello!","session_id":"test123"}'
 ```
 
-## Automated Evaluation
+## ❓ Problems?
 
-### 1. Generate Evaluation Dataset
-```bash
-uv run python evaluation/generate_evalset.py evaluation/questions/basic_questions.txt
-```
+- **Agent won't start?** → Check `.env` file has correct Azure OpenAI credentials
+- **Evaluation fails?** → Make sure backend is running first (`uv run backend`)
+- **Different questions?** → Edit `evaluation/questions/basic_questions.txt` (one question per line)
+- **Add more questions?** → Just add new lines to the questions file
 
-### 2. Run ADK Evaluation
-```bash
-uv run python evaluation/run_evaluation.py
-```
+---
 
-Results in under 2 minutes.
-
-## What This Shows
-
-- Working ADK Agent with Azure OpenAI
-- REST API for programmatic access
-- Automated Evaluation pipeline
-- Question to Evalset generation
-- Pass/Fail Results with ADK scoring
-
-Perfect for demonstrating how to automate AI agent testing instead of manual verification.
-
-## Troubleshooting
-
-**Agent won't start?** Check your Azure OpenAI credentials in `.env`
-
-**Evaluation fails?** Make sure the agent backend is running first
-
-**Need different questions?** Edit `evaluation/questions/basic_questions.txt`
+**That's it!** 🎉 Professional ADK agent evaluation with enhanced tool call capture.

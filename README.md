@@ -1,6 +1,6 @@
-# ADK Agent Evaluation Demo
+# Enhanced ADK Agent Evaluation Platform
 
-Complete automated evaluation pipeline for Google ADK agents.
+Professional automated evaluation pipeline for Google ADK agents with **advanced tool call capture** and comprehensive testing capabilities.
 
 ## Project Structure
 
@@ -56,20 +56,45 @@ The agent will be available at http://localhost:8000
 curl -X POST http://localhost:8000/api/agents/run \
   -H "Content-Type: application/json" \
   -d '{"app_name":"simple_agent","message":"Hello!","session_id":"test123"}'
+
+# Response format:
+{
+  "messages": [
+    {
+      "text": "Hello! How can I help you today?",
+      "session_id": "test123"
+    }
+  ]
+}
 ```
 
-### 4. Run Automated Evaluation
-```bash
-# Generate evaluation dataset
-uv run python evaluation/generate_evalset.py evaluation/questions/basic_questions.txt
+### 4. Run Complete End-to-End Evaluation
 
-# Run ADK evaluation
-uv run python evaluation/run_evaluation.py
+**Step 1: Generate Enhanced Evalset**
+```bash
+cd my_agent_eval/evaluation
+python3 generate_evalset.py questions/basic_questions.txt
+```
+
+**Step 2: Run ADK Evaluation** 
+```bash
+cd my_agent_eval
+source .venv/bin/activate
+python3 evaluation/run_evaluation.py --evalset evaluation/results/[generated-file].evalset.json
+```
+
+**Expected Results:**
+```
+✅ Tests passed: 1
+✅ Tests failed: 0  
+✅ Evaluation completed successfully!
 ```
 
 ## What This Demonstrates
 
 - **Production-Ready ADK Agent**: Professional implementation with full type hints
+- **Enhanced Tool Call Capture**: Complete event trajectory recording for comprehensive evaluation
+- **Dual-Mode API**: Clean responses for users, detailed events for evalset generation
 - **Automated Testing**: Replace manual verification with ADK evaluation pipeline  
 - **REST API Integration**: Programmatic access for complex workflows
 - **Zero-Setup Evaluation**: From questions to pass/fail results automatically
@@ -80,8 +105,24 @@ For detailed setup instructions, API documentation, and troubleshooting, see the
 
 ## Key Features
 
-✅ Professional codebase with complete type annotations  
-✅ Simplified configuration management  
-✅ Automated evaluation pipeline  
-✅ REST API for programmatic access  
-✅ Dev container ready environment
+✅ **Enhanced Tool Call Capture**: Complete function call/response trajectory recording  
+✅ **Dual-Mode API**: Clean user responses + detailed events for evaluation  
+✅ **Professional codebase**: Complete type annotations and enterprise patterns  
+✅ **Backward Compatible**: Existing APIs unchanged, new features opt-in  
+✅ **Automated evaluation pipeline**: Perfect tool trajectory evaluation scores  
+✅ **REST API for programmatic access**: Full integration capabilities  
+✅ **Dev container ready environment**: Zero-setup development
+
+## 🚀 Enhanced Features
+
+### **Advanced Evalset Generation**
+- **Tool Call Awareness**: Captures complete function call chains and responses
+- **ADK-Compliant Format**: Proper `invocation_events` structure for evaluation
+- **Conditional Event Capture**: Full events only when requested (`include_events: true`)
+- **Visual Progress Logging**: Real-time feedback with emoji indicators
+
+### **Optimized Backend API**
+- **Enhanced Models**: `AgentRunRequest` with `include_events` flag
+- **Event Capture System**: Complete tool trajectory recording
+- **Selective Response**: Clean for users, detailed for evaluation
+- **Production Logging**: Configurable verbosity levels
